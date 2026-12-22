@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Rotting.tt — Archive</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#29292d;--text:#eee;--muted:#929298;--red:#e33b48;--green:#b7e36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.site-header{position:sticky;top:0;z-index:5;background:#101012;box-shadow:0 2px 12px #0009}
+.top{height:58px;display:flex;align-items:center;gap:18px;padding:0 22px;background:linear-gradient(#242426,#101012);border-top:4px solid #050505;border-bottom:1px solid #3a3a3d}
+.logo{font-weight:1000;font-size:27px;letter-spacing:-2px;white-space:nowrap;padding:1px 10px 4px;background:linear-gradient(#a94a4a,#641c20);border:1px solid #874447;border-radius:3px;text-shadow:1px 2px #24090b;box-shadow:0 1px 5px #000}.logo span{color:#fff}
+.account-links{display:flex;gap:8px;align-items:center;font-size:11px;color:#c7c7c7;white-space:nowrap}.account-links a:hover{color:#fff;text-decoration:underline}
+.search{margin-left:auto;max-width:340px;flex:1;position:relative}.search input{width:100%;padding:8px 12px 8px 34px;background:#1a1a1d;border:1px solid #39393d;border-radius:3px;color:white;outline:none}.search input:focus{border-color:var(--red)}.search:before{content:"⌕";position:absolute;left:11px;top:2px;font-size:23px;color:#888}
+.main-tabs{height:37px;display:flex;align-items:stretch;gap:4px;padding:0 22px;background:linear-gradient(#353538,#1a1a1c);border-bottom:1px solid #080808;overflow-x:auto}
+.tab{display:flex;align-items:center;padding:0 19px;color:#ddd;font-size:12px;font-weight:bold;border-left:1px solid #444;border-right:1px solid #111;white-space:nowrap;text-shadow:0 1px #000}
+.tab:hover,.tab.active{background:linear-gradient(#a63b3e,#641b20);color:white}
+.topic-tabs{height:26px;display:flex;align-items:center;gap:8px;padding:0 23px;background:#741b1b;border-bottom:3px solid #3c1011;overflow-x:auto;white-space:nowrap;font-size:10px;color:#f0dada}
+.topic-tabs a:hover{text-decoration:underline;color:white}.topic-tabs span{color:#b76a6a}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 66px)}
+aside{background:#111113;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+.side-label{font-size:10px;letter-spacing:2px;color:#68686e;font-weight:bold;margin:8px 10px 12px}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#bcbcc1;padding:10px;border-radius:4px;text-align:left;cursor:pointer;margin:2px 0}.nav:hover,.nav.active{background:#242427;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--red)}.nav .ico{width:19px;text-align:center;color:#888}.nav.active .ico{color:var(--red)}.count{margin-left:auto;color:#666;font-size:11px}
+.side-note{margin:28px 8px 0;padding:13px;border:1px solid var(--line);border-radius:5px;color:#777;font-size:11px}
+main{padding:28px clamp(18px,4vw,52px) 60px;max-width:1500px;width:100%;margin:auto}
+.hero{min-height:210px;padding:30px;display:flex;align-items:end;justify-content:space-between;gap:20px;background:linear-gradient(110deg,rgba(8,8,9,.98),rgba(8,8,9,.48)),radial-gradient(ellipse at 80% 20%,#61212a 0,#251317 32%,#111 70%);border:1px solid #3a2428;border-radius:7px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #a83b4930;border-radius:50%;right:9%;top:-95px;box-shadow:0 0 0 25px #a83b4908,0 0 0 55px #a83b4908}
+.hero-content{position:relative;z-index:1}.eyebrow{color:var(--red);font-size:10px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,56px);line-height:1;margin:10px 0 12px;letter-spacing:-2px}.hero p{margin:0;color:#aaa;max-width:520px}.live{align-self:flex-start;position:relative;z-index:1;border:1px solid #543038;color:#f1a0a7;padding:6px 10px;border-radius:3px;font-size:10px;letter-spacing:1px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 15px}.section-head h2{font-size:16px;margin:0;letter-spacing:.4px}.section-head span{color:#777;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-2px);border-color:#594047}
+.thumb{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#202024,#101012)}.thumb:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 22px #ffffff05,0 0 0 45px #ffffff03}.thumb b{font-size:36px;color:#ffffff24;z-index:1}.thumb.red{background:linear-gradient(135deg,#3c151b,#141012)}.thumb.green{background:linear-gradient(135deg,#263222,#111512)}.thumb.blue{background:linear-gradient(135deg,#182b35,#101316)}.thumb.purple{background:linear-gradient(135deg,#30213b,#111014)}
+.tile-body{padding:13px}.meta{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--red)}.tile h3{font-size:14px;margin:5px 0 4px}.tile p{font-size:11px;color:#89898f;margin:0}.empty{display:none;padding:35px;text-align:center;color:#888;border:1px dashed var(--line);border-radius:5px}
+.post-view{display:none;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,3vw,32px);min-height:420px}
+.post-view .post-category{color:var(--red);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.post-view h1{font-size:clamp(25px,4vw,40px);margin:8px 0 12px}
+.post-view .post-placeholder{height:220px;margin:22px 0;background:linear-gradient(135deg,#251317,#101012);border:1px solid #3a2428;display:grid;place-items:center;color:#ffffff35;font-size:42px;font-weight:bold}
+.post-view p{color:#aaa;max-width:760px}
+.post-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+.post-btn{background:linear-gradient(#a63b3e,#641b20);border:1px solid #9c4247;color:#fff;padding:10px 16px;border-radius:3px;font-weight:bold;cursor:pointer}
+.post-btn:hover{filter:brightness(1.15)}.post-btn:disabled{opacity:.35;cursor:not-allowed}
+.back-btn{background:#242427;border:1px solid #39393d;color:#ddd;padding:9px 13px;border-radius:3px;cursor:pointer}
+.tile{cursor:pointer}
+.footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:#666;font-size:10px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.top{padding:0 10px;gap:9px;height:54px}.logo{font-size:21px}.account-links{display:none}.search{max-width:none}.main-tabs{padding:0 8px}.tab{padding:0 13px}.topic-tabs{padding:0 10px}.layout{grid-template-columns:1fr}aside{height:auto;position:static;top:auto;z-index:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px}.side-label,.side-note{display:none}.nav{width:auto;white-space:nowrap;padding:8px 11px;font-size:11px}.nav .ico{display:none}main{padding:18px 14px 40px}.hero{min-height:190px;padding:22px}.live{display:none}.grid{gap:9px}.thumb{height:100px}.tile-body{padding:10px}.footer{display:block}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.tile p{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="top">
+    <a class="logo" href="#" aria-label="Rotting dot tt home">ROTTING<span>.tt</span></a>
+    <div class="account-links"><a href="#">Create Account</a><span>|</span><a href="#">Log In</a></div>
+    <label class="search"><input id="search" type="search" placeholder="Search the archive..." aria-label="Search the archive"></label>
+  </div>
+  <nav class="main-tabs" aria-label="Main navigation">
+    <a class="tab active" href="#home">Home</a>
+    <a class="tab" href="#recent">Recent Items</a>
+    <a class="tab" href="#channels">Channels</a>
+    <a class="tab" href="#forums">Forums</a>
+    <a class="tab" href="#about">About</a>
+  </nav>
+  <nav class="topic-tabs" aria-label="Featured topics">
+    <a href="#news">News &amp; Politics</a><span>|</span>
+    <a href="#history">History</a><span>|</span>
+    <a href="#mysteries">Mysteries</a><span>|</span>
+    <a href="#science">Science</a><span>|</span>
+    <a href="#documentaries">Documentaries</a><span>|</span>
+    <a href="#uncategorized">More Topics</a>
+  </nav>
+</header>
+<div class="layout">
+<aside aria-label="Categories">
+  <div class="side-label">Browse archive</div>
+  <button class="nav active" data-filter="all"><span class="ico">▦</span>All posts<span class="count">08</span></button>
+  <button class="nav" data-filter="documentaries"><span class="ico">▤</span>Documentaries</button>
+  <button class="nav" data-filter="incidents"><span class="ico">◉</span>Incidents</button>
+  <button class="nav" data-filter="history"><span class="ico">◷</span>History</button>
+  <button class="nav" data-filter="mysteries"><span class="ico">⌕</span>Mysteries</button>
+  <button class="nav" data-filter="news"><span class="ico">▣</span>News</button>
+  <button class="nav" data-filter="science"><span class="ico">✳</span>Science</button>
+  <button class="nav" data-filter="uncategorized"><span class="ico">◇</span>Uncategorized</button>
+  <div class="side-note">A curated index for dark history, strange events, and unsettling stories. Browse thoughtfully.</div>
+</aside>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">The archive is open</div>
+      <h1>LOOK CLOSER.</h1>
+      <p>Stories, records, and rabbit holes from the darker corners of the world. Explore the archive.</p>
+    </div>
+    <div class="live">● ARCHIVE / 001</div>
+  </section>
+  <div class="section-head"><h2 id="heading">Recently added</h2><span id="result-count">08 ENTRIES</span></div>
+  <section class="grid" id="grid">
+    <article class="tile" data-category="documentaries"><div class="thumb red"><b>01</b></div><div class="tile-body"><div class="meta">Documentaries</div><h3>Behind the Record</h3><p>A closer look at how stories are documented.</p></div></article>
+    <article class="tile" data-category="history"><div class="thumb"><b>02</b></div><div class="tile-body"><div class="meta">History</div><h3>Forgotten Chapters</h3><p>Events and details that slipped out of the headlines.</p></div></article>
+    <article class="tile" data-category="mysteries"><div class="thumb purple"><b>03</b></div><div class="tile-body"><div class="meta">Mysteries</div><h3>Unanswered Questions</h3><p>Cases and puzzles that remain unresolved.</p></div></article>
+    <article class="tile" data-category="science"><div class="thumb green"><b>04</b></div><div class="tile-body"><div class="meta">Science</div><h3>Human Limits</h3><p>Research into the unusual and unexpected.</p></div></article>
+    <article class="tile" data-category="incidents"><div class="thumb red"><b>05</b></div><div class="tile-body"><div class="meta">Incidents</div><h3>Case File: Archive</h3><p>A factual overview of a notable public incident.</p></div></article>
+    <article class="tile" data-category="news"><div class="thumb blue"><b>06</b></div><div class="tile-body"><div class="meta">News</div><h3>Latest Dispatch</h3><p>Updates and developments from around the world.</p></div></article>
+    <article class="tile" data-category="history"><div class="thumb purple"><b>07</b></div><div class="tile-body"><div class="meta">History</div><h3>Archive After Dark</h3><p>Historical material with a strange side.</p></div></article>
+    <article class="tile" data-category="uncategorized"><div class="thumb"><b>08</b></div><div class="tile-body"><div class="meta">Uncategorized</div><h3>Loose Ends</h3><p>Interesting finds that don't fit anywhere else.</p></div></article>
+  </section>
+  <div class="empty" id="empty">No entries match your search.</div>
+  <section class="post-view" id="post-view" aria-live="polite">
+    <button class="back-btn" id="back-to-list">← Back to all posts</button>
+    <div class="post-category" id="post-category"></div>
+    <h1 id="post-title"></h1>
+    <div class="post-placeholder" id="post-number"></div>
+    <p id="post-description"></p>
+    <p>This is a sample post page for the Rotting.tt archive. Add your own article text, images, and sources here when you publish a real post.</p>
+    <div class="post-controls">
+      <button class="post-btn" id="prev-post">← Previous post</button>
+      <span id="post-position" style="color:#777;font-size:11px"></span>
+      <button class="post-btn" id="next-post">Next post →</button>
+    </div>
+  </section>
+  <footer class="footer"><span>ROTTING.TT — INDEPENDENT ARCHIVE</span><span>Stay curious. Think critically.</span></footer>
+</main>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('.nav')],tiles=[...document.querySelectorAll('.tile')],search=document.getElementById('search');
+const listGrid=document.getElementById('grid'), hero=document.querySelector('.hero'), sectionHead=document.querySelector('.section-head'), empty=document.getElementById('empty');
+const postView=document.getElementById('post-view');
+let category='all', currentPost=0;
+const posts=tiles.map(tile=>({
+  category:tile.querySelector('.meta').textContent,
+  title:tile.querySelector('h3').textContent,
+  description:tile.querySelector('p').textContent,
+  number:tile.querySelector('.thumb b').textContent
+}));
+function update(){
+  const q=search.value.trim().toLowerCase();let shown=0;
+  tiles.forEach(tile=>{
+    const okCat=category==='all'||tile.dataset.category===category;
+    const okText=tile.innerText.toLowerCase().includes(q);
+    tile.style.display=okCat&&okText?'':'none';
+    if(okCat&&okText)shown++;
+  });
+  empty.style.display=shown?'none':'block';
+  document.getElementById('result-count').textContent=String(shown).padStart(2,'0')+' ENTRIES';
+  document.getElementById('heading').textContent=category==='all'?'Recently added':category[0].toUpperCase()+category.slice(1);
+}
+function showPost(index){
+  currentPost=(index+posts.length)%posts.length;
+  const post=posts[currentPost];
+  hero.style.display='none';sectionHead.style.display='none';listGrid.style.display='none';empty.style.display='none';
+  postView.style.display='block';
+  document.getElementById('post-category').textContent=post.category;
+  document.getElementById('post-title').textContent=post.title;
+  document.getElementById('post-description').textContent=post.description;
+  document.getElementById('post-number').textContent=post.number;
+  document.getElementById('post-position').textContent=`POST ${currentPost+1} OF ${posts.length}`;
+  document.getElementById('prev-post').disabled=currentPost===0;
+  document.getElementById('next-post').disabled=currentPost===posts.length-1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showList(){
+  postView.style.display='none';hero.style.display='';sectionHead.style.display='';listGrid.style.display='';
+  update();window.scrollTo({top:0,behavior:'smooth'});
+}
+tiles.forEach((tile,index)=>tile.addEventListener('click',()=>showPost(index)));
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  category=b.dataset.filter;showList();
+}));
+search.addEventListener('input',update);
+document.getElementById('back-to-list').addEventListener('click',showList);
+document.getElementById('prev-post').addEventListener('click',()=>showPost(currentPost-1));
+document.getElementById('next-post').addEventListener('click',()=>showPost(currentPost+1));
+</script>
+</body>
+</html>
